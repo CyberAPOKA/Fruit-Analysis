@@ -1,0 +1,85 @@
+services:
+  fruit-ai-web:
+    build:
+      context: ./fruit-ai-web
+      dockerfile: Dockerfile
+    container_name: fruit-ai-web
+    ports:
+      - "9000:9000"
+    volumes:
+      - ./fruit-ai-web:/app
+      - web_node_modules:/app/node_modules
+    networks:
+      - fruit-ai-network
+    environment:
+      VITE_API_URL: http://127.0.0.1:9001
+
+  fruit-ai-api:
+    build:
+      context: ./fruit-ai-api
+      dockerfile: Dockerfile
+    container_name: fruit-ai-api
+    ports:
+      - "9001:9001"
+    volumes:
+      - ./fruit-ai-api:/var/www/html
+      - api_vendor:/var/www/html/vendor
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - fruit-ai-network
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://127.0.0.1:9001
+      FRONTEND_URL: http://127.0.0.1:9000
+      AI_SERVICE_URL: http://fruit-ai-vision:9002
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: fruit_ai
+      DB_USERNAME: fruit_ai
+      DB_PASSWORD: secret
+
+  fruit-ai-vision:
+    build:
+      context: ./fruit-ai-vision
+      dockerfile: Dockerfile
+    container_name: fruit-ai-vision
+    ports:
+      - "9002:9002"
+    volumes:
+      - ./fruit-ai-vision:/app
+    networks:
+      - fruit-ai-network
+
+  mysql:
+    image: mysql:8.0
+    container_name: fruit-ai-mysql
+    ports:
+      - "9003:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: fruit_ai
+      MYSQL_USER: fruit_ai
+      MYSQL_PASSWORD: secret
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - fruit-ai-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+networks:
+  fruit-ai-network:
+    driver: bridge
+
+volumes:
+  web_node_modules:
+  api_vendor:
+  mysql_data:
