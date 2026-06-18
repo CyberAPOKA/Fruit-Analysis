@@ -12,7 +12,7 @@ services:
     networks:
       - fruit-ai-network
     environment:
-      VITE_API_URL: http://127.0.0.1:9001
+      VITE_API_URL: http://127.0.0.1:9001/api
 
   fruit-ai-api:
     build:
@@ -74,6 +74,23 @@ services:
       timeout: 5s
       retries: 10
       start_period: 30s
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    container_name: fruit-ai-phpmyadmin
+    ports:
+      - "9004:80"
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_USER: fruit_ai
+      PMA_PASSWORD: secret
+      UPLOAD_LIMIT: 64M
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - fruit-ai-network
 
 networks:
   fruit-ai-network:

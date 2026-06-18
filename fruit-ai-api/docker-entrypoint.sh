@@ -39,6 +39,8 @@ fi
 
 php artisan config:clear
 
+php artisan storage:link --force 2>/dev/null || php artisan storage:link
+
 echo "Running migrations..."
 php artisan migrate --force
 

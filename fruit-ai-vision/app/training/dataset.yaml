@@ -1,0 +1,24 @@
+path: ../../datasets/fruit_ripeness
+train: train
+val: val
+test: test
+
+names:
+  0: banana_unripe
+  1: banana_ripe
+  2: banana_rotten
+  3: apple_unripe
+  4: apple_ripe
+  5: apple_rotten
+  6: mango_unripe
+  7: mango_ripe
+  8: mango_rotten
+  9: tomato_unripe
+  10: tomato_ripe
+  11: tomato_rotten
+  12: strawberry_unripe
+  13: strawberry_ripe
+  14: strawberry_rotten
+  15: orange_unripe
+  16: orange_ripe
+  17: orange_rotten

@@ -41,11 +41,9 @@ pip-delete-this-directory.txt
 
 # Ultralytics / YOLO
 runs/
-weights/
-*.pt
-*.onnx
-*.engine
-wandb/
+models/dataset_staging/
+models/*.pt
+!models/.gitkeep
 
 # Datasets locais (não versionar dados brutos)
 datasets/
